@@ -1,0 +1,33 @@
+<div class="container">
+    <h1>Lista de Compras</h1>
+
+    <form class="add-item-form" #form="ngForm">
+        <input type="text" id="item" name="item" placeholder="Digite o nome do item" [(ngModel)]="item.nome" />
+        <button type="submit" (click)="adicionarItem()">Adicionar</button>
+    </form>
+
+    @if (listaItens.length > 0) {
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Item</th>
+                    <th></th>
+                </tr>
+            </thead>
+            @for (item of listaItens; track $index) {
+                <tbody>
+                    <tr ngClass="{
+                        'comprado': 'item-comprado'
+                    }">
+                        <td>{{item.id}}</td>
+                        <td>{{item.nome}}</td>
+                        <td><input type="checkbox"></td>
+                    </tr>
+                </tbody>
+            }
+        </table>
+    
+    }
+
+</div>
